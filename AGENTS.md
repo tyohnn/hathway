@@ -112,6 +112,9 @@ The pipeline shells out to these CLI tools (no code-level packages exist):
   `plugins/investment-analyst/README.md` for each tool's native install steps. Platform-wide plan lives in `로드맵.md`.
 - **산업지도** (원리→수요→중간재 공급→병목→전이, 교재 없이 주석·재무·뉴스)는
   `plugins/investment-analyst/skills/industry-map/SKILL.md`. 채점·적정가는 그 스킬 밖이다.
+- **부분합산 가치평가와 매수 신호** (사업부 · 신규 프로젝트를 증분 현금흐름 NPV 로 따로 매기고 더해 V 를 낸 뒤 매수 · 매도선을 긋는다)는
+  `plugins/investment-analyst/skills/sotp-valuation-buy-signal/SKILL.md` 가 색인이다. 과정은 `references/process/`, 방법론은
+  `references/methods/` 에 쪼개 두었고, 숫자는 `scripts/`(표준 라이브러리 파이썬)가 계산하고 `check.py` 가 대조한다.
 - `*.sh.superseded` files are deprecated and not part of the active pipeline.
 
 ## 기업 분석 연습 — 감독/서브에이전트 프로토콜
