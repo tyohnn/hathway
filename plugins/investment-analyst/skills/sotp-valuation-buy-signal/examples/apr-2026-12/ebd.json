@@ -1,0 +1,61 @@
+{
+  "name": "맥스트리 EBD 의료기기",
+  "kind": "new",
+  "unit": "억원",
+  "t0": "2026-08",
+  "valuation_date_note": "t=0 은 식약처 품목허가 시점(2026-08)이다. 합산 기준일(2026-12-31)과 4개월 차이는 무시하고 그대로 더한다.",
+  "years": ["2027", "2028", "2029", "2030", "2031"],
+  "tax_rate": 0.204908537924371,
+  "rate": 0.12656,
+  "revenue": {
+    "units": [400, 900, 1600, 2400, 3300],
+    "price": 0.35,
+    "consumables": {"per_unit": 0.06, "first_year_factor": 0.5}
+  },
+  "costs": {
+    "gross_margin": 0.674744897959184,
+    "fixed": [110, 190, 290, 400, 520]
+  },
+  "capex": {"schedule": {"0": 150}},
+  "depreciation": {"straight_line_years": 8},
+  "nwc": {"pct": 0.20, "basis": "next"},
+  "opportunity_cost": {"t0": 100, "recovery": 100, "after_tax": true},
+  "salvage": {"market_value_pct_of_capex": 0.30},
+  "terminal": {"growth": 0.03, "capex": "same_as_depreciation"},
+  "primary": "going_concern",
+  "sunk_costs": [
+    {"item": "가산 제1공장 건설비(2023년 CAPEX 일부)", "amount": null, "why": "t=0 전에 지었다. 대신 지금 팔거나 빌려줄 때의 세후 가치를 기회비용으로 넣는다"},
+    {"item": "맥스트리 개발 R&D · 인허가 비용", "amount": null, "why": "허가(2026-08) 전에 이미 썼다"}
+  ],
+  "side_effects": [
+    {"item": "화장품 · 디바이스 고객과의 교차 판매 시너지", "included": false, "why": "측정할 근거가 없어 빼고, 가치가 보수적이라고 적는다"}
+  ],
+  "sources": {
+    "revenue.price": "가정. 클래시스 미국 목표 100억 원 / 300대 ≈ 0.33억 원(비교기업). 맥스트리 가격은 공개되지 않았다",
+    "revenue.units": "가정. 국내 출시 2026-12-01, 2027년 아시아 수출 추진(아이뉴스24 2026-12-02), 미국은 FDA 허가 뒤",
+    "revenue.consumables": "가정. 클래시스 연 소모품 약 1,408억 원 ÷ 누적 21,000대 ≈ 0.067억 원",
+    "costs.gross_margin": "비교기업 실제 값(hathway fin_periods): 부진 = 하이로닉 2023·24 평균, 기본 = 원텍 2025, 성공 = 클래시스 2025",
+    "costs.fixed": "가정. 병원 영업 · AS · 학술 마케팅 · 해외 인허가. 5년차 영업이익률이 부진 0%, 기본 원텍(33%), 성공 클래시스(50%) 근처에 닿게 정했다",
+    "capex": "가정. 2024년 CAPEX 450억 원(평택 공장 포함)의 1/3. 건물이 필요 없어 장비 · GMP 라인만. 부진 100, 성공 250",
+    "depreciation": "가정. 기계장치 내용연수를 확인하지 못해 8년 정액법",
+    "nwc": "가정. 병원 B2B 라 재고 + 매출채권. 비교기업 재고/매출 클래시스 9% · 원텍 30% 의 중간",
+    "opportunity_cost": "가산 제1공장 약 700평(ZDNet 2023-07-12) × 금천구 지식산업센터 3.3㎡당 1,593만 원(산업일보 2026-09-08) ≈ 111.5억 원. 세후 100억 원으로 둔다",
+    "salvage": "가정. 의료기기 생산설비의 5년 뒤 처분가치는 취득가의 30%",
+    "rate": "퓨어플레이(클래시스 β 0.63 · 원텍 β 1.01) 평균 자기자본비용 9.656% + 신규 진입 위험 3%p",
+    "terminal": "장기 명목성장률 3%. 유지 설비투자 = 감가상각으로 가정",
+    "tax_rate": "에이피알 2025년 유효세율 = 법인세비용 746.5억 ÷ 세전이익 3,643.0억 (hathway financial_facts)"
+  },
+  "scenarios": {
+    "부진": {
+      "revenue": {"units": [150, 300, 450, 600, 700], "price": 0.30, "consumables": {"per_unit": 0.03}},
+      "costs": {"gross_margin": 0.503220899222477, "fixed": [70, 85, 100, 110, 120]},
+      "capex": {"schedule": {"0": 100}}
+    },
+    "기본": {},
+    "성공": {
+      "revenue": {"units": [600, 1600, 2900, 4200, 5500], "price": 0.40, "consumables": {"per_unit": 0.08}},
+      "costs": {"gross_margin": 0.775237529691211, "fixed": [140, 280, 450, 640, 840]},
+      "capex": {"schedule": {"0": 250}}
+    }
+  }
+}

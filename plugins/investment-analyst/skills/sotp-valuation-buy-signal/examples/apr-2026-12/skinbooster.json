@@ -1,0 +1,32 @@
+{
+  "name": "PDRN · PN 스킨부스터",
+  "kind": "new",
+  "unit": "억원",
+  "t0": "2026-12-31",
+  "years": ["2027", "2028", "2029", "2030", "2031"],
+  "tax_rate": 0.204908537924371,
+  "rate": 0.12656,
+  "revenue": {"path": [80, 250, 500, 800, 1100], "base": 0},
+  "costs": {"gross_margin": 0.717509283061982, "fixed": [60, 110, 200, 300, 400]},
+  "nwc": {"pct": 0.20, "basis": "current"},
+  "terminal": {"growth": 0.03},
+  "primary": "going_concern",
+  "sunk_costs": [
+    {"item": "평택 제3캠퍼스(2026-07 가동)", "amount": null, "why": "평가 기준일 전에 이미 지었다"}
+  ],
+  "side_effects": [],
+  "sources": {
+    "revenue.path": "가정. 1년차 칠레 · 중남미(2026-11 칠레 출시), 2~3년차 일본 · 중동과 국내 4등급 허가(2027~2028 목표, 미디어펜 2026-10-17), 5년차 파마리서치 2024년 매출의 약 1/3",
+    "costs.gross_margin": "파마리서치 2024년 매출총이익 2,512억 ÷ 매출 3,501억 (hathway fin_periods)",
+    "costs.fixed": "가정. 5년차 영업이익률이 파마리서치(36%) 근처에 닿게 정했다",
+    "nwc": "가정 20%",
+    "rate": "EBD 와 같은 퓨어플레이 + 신규 진입 위험 3%p",
+    "terminal": "장기 명목성장률 3%. 설비투자 = 감가상각으로 본다",
+    "tax_rate": "에이피알 2025년 유효세율"
+  },
+  "scenarios": {
+    "부진": {"revenue": {"multiplier": 0.5}},
+    "기본": {},
+    "성공": {"revenue": {"multiplier": 1.5}}
+  }
+}

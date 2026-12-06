@@ -1,0 +1,31 @@
+{
+  "company": "에이피알",
+  "ticker": "278470",
+  "valuation_date": "2026-12-31",
+  "unit": "억원",
+  "unit_krw": 100000000,
+  "scenarios": ["부진", "기본", "낙관"],
+  "parts": [
+    {"name": "화장품", "project": "cosmetics.json"},
+    {"name": "디바이스", "project": "device.json"},
+    {"name": "맥스트리 EBD", "project": "ebd.json", "scenario_map": {"낙관": "성공"}},
+    {"name": "브랜드501 (몫 − 인수대금)", "project": "brand501.json"},
+    {"name": "스킨부스터", "project": "skinbooster.json", "scenario_map": {"낙관": "성공"}}
+  ],
+  "net_cash": {
+    "as_of": "2026-09-30",
+    "items": {"현금및현금성자산": 797.75, "유동상각후원가측정금융자산": 188.75, "유동 당기손익-공정가치측정금융자산": 479.09},
+    "debt": {"차입금": 0},
+    "lease_liabilities": 2280.19,
+    "deduct_leases": false,
+    "lease_note": "사용권자산 감가상각이 영업이익에 이미 비용으로 들어 있어 리스부채를 또 빼지 않는다",
+    "excluded": "비유동 금융자산 약 564억 원은 보수적으로 넣지 않았다",
+    "source": "에이피알 2026년 3분기 분기보고서(DART 2026-11-13) 연결재무상태표. 9월 말 은행 차입금 없음(아시아투데이 2026-11-27)"
+  },
+  "minority_interest": {"value": 0, "note": "브랜드501 소수주주 몫(12.7%)은 인수 투자안에서 지분율 87.3% 로 이미 뺐다"},
+  "shares": {"issued": 37440000, "treasury": 0, "dilutive": 0, "source": "investing.com 37.44M 주. 이투데이 시가총액 11조5,122억 ÷ 307,500원 과 일치"},
+  "price": {"value": 307500, "date": "2026-12-04", "source": "2026-12-04 종가(이투데이)"},
+  "required_return": 0.11756,
+  "forward_years": 3,
+  "signal": {"basis_scenario": "기본", "buy": [0.8, 0.7, 0.6], "sell": [1.2, 1.4], "hurdle_premium": 0.03}
+}
