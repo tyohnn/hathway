@@ -1,0 +1,13 @@
+{
+  "_doc": "npv.py --tornado 입력. op: scale(곱하기) · add(더하기) · set(바꾸기). 경로는 투자안 JSON 의 키를 점으로 잇는다.",
+  "items": [
+    {"label": "판매량 ±30%", "path": "revenue.units", "op": "scale", "values": [0.7, 1.3]},
+    {"label": "단가 ±20%", "path": "revenue.price", "op": "scale", "values": [0.8, 1.2]},
+    {"label": "매출총이익률 ±10%p", "path": "costs.gross_margin", "op": "add", "values": [-0.10, 0.10]},
+    {"label": "할인율 ±2%p", "path": "rate", "op": "add", "values": [-0.02, 0.02]},
+    {"label": "영구성장률 ±1%p", "path": "terminal.growth", "op": "add", "values": [-0.01, 0.01]},
+    {"label": "설비투자 ±50%", "path": "capex.schedule", "op": "scale", "values": [0.5, 1.5]},
+    {"label": "기회비용 0~2배", "path": "opportunity_cost.t0", "op": "scale", "values": [0, 2]},
+    {"label": "운전자본 비율 ±5%p", "path": "nwc.pct", "op": "add", "values": [-0.05, 0.05]}
+  ]
+}
