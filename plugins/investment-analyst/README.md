@@ -12,6 +12,8 @@
 | "OO 심층 분석해줘" (산업·밸류체인까지) | company-analysis (심층) | `리서치/기업/<종목>/…-심층분석.md` |
 | "이 산업/섹터 분석해줘" (채점·국면·유망종목) | industry-analysis | `리서치/산업/<산업>/…-산업분석.md` |
 | "이 산업 지도 그려줘" (원리·공급처·병목·신판로) | industry-map | `리서치/산업/<산업>/…-산업지도-*.md` |
+| "OO 투자안별로 NPV 구해서 합산해줘", "지금 사도 되는 가격이야?"(투자안 기준) | sotp-valuation-buy-signal | `리서치/기업/<종목>/분석/…-부분합산.md` · `…-매매신호.md` |
+| "시장이 급락했는데 관심종목 중 살 게 있나" | sotp-valuation-buy-signal (체계적 위험 플레이북) | `리서치/플레이북-기록.md` · 갱신된 매매 신호 카드 |
 
 '기업분석'이라는 단어가 없어도, 특정 종목·산업의 평가/적정주가/밸류에이션을 요청하면 발동한다.
 
@@ -49,6 +51,23 @@
   수집. 에이전트 웹서치는 런마다 결과가 달라지는 보강용으로 강등.
 - `scripts/fetch_youtube.py` — yt-dlp 래퍼. 영상 검색 → 신뢰 채널 선별 → 자막을
   타임스탬프 md로 저장 (심층 모드 전용, 회사 공식 IR 컨퍼런스콜 영상이 주 대상).
+
+### 부분합산 가치평가 스킬의 계산기
+
+`sotp-valuation-buy-signal` 은 같은 원칙으로 계산기 7개를 갖는다(`skills/sotp-valuation-buy-signal/scripts/`, 표준 라이브러리 전용).
+
+| 스크립트 | 하는 일 |
+|---|---|
+| `npv.py` | 투자안 하나의 증분현금흐름 · NPV · IRR · PI · 회수기간(유한 기간 · 계속기업), 시나리오, 토네이도 · 손익분기 · 그리드 |
+| `sotp.py` | 투자안 합산 → 주당 내재가치 V · 3년 뒤 V · 구성 비중, 신호 사다리(0.8V · 0.7V · 0.6V / 1.2V · 1.4V)와 신호 카드 |
+| `capm.py` | CAPM · WACC · 베타 회귀(조정 · Dimson) · 언레버 · 리레버 · 퓨어플레이 |
+| `reverse_dcf.py` | 현재가가 정당화되는 가정을 거꾸로 푼다 |
+| `event_car.py` | 시장 급락 발동 점검, 비정상수익률 · CAR 로 하락을 체계적 · 고유로 나눈다 |
+| `quality.py` | 이익의 질 · Piotroski F-score · Altman Z · 가치함정 신호 |
+| `check.py` | 내기 전 게이트. 실패가 있으면 exit 1 |
+
+SKILL.md 는 색인이고, 단계별 절차(`references/process/00~11`)와 방법론(`references/methods/`)을 필요할 때만 연다.
+에이피알 전 과정 예시(`examples/apr-2026-12/`)가 원래 엑셀 모델과 같은 값을 내는지를 단위 테스트가 지킨다.
 
 ### 선택적 외부 요소 (없어도 스킬은 폴백으로 완주한다)
 
@@ -107,9 +126,15 @@ plugins/investment-analyst/
 │   │   └── scripts/         # valuation.py (9칸 계산기) · validate_report.py (검증 게이트)
 │   ├── industry-analysis/
 │   │   └── SKILL.md
-│   └── industry-map/
-│       ├── SKILL.md
-│       └── references/        # schema-traps · notes · supervisor · qc · query · example
+│   ├── industry-map/
+│   │   ├── SKILL.md
+│   │   └── references/        # schema-traps · notes · supervisor · qc · query · example
+│   └── sotp-valuation-buy-signal/
+│       ├── SKILL.md           # 색인(단계 지도 · 상황별 라우팅 · 스크립트 표)
+│       ├── references/        # process/00~11 · methods/ · 수업 대응 · 데이터 · 조회 · 게이트 · 함정 · 문체
+│       ├── scripts/           # npv · sotp · capm · reverse_dcf · event_car · quality · check + tests/
+│       ├── templates/         # 투자안 · 합산 · 토네이도 JSON, 관심종목 · 신호 카드 · 급락 기록 · 복기 견본
+│       └── examples/apr-2026-12/  # 에이피알 전 과정 입력과 결과
 └── README.md
 ```
 
@@ -148,7 +173,7 @@ ln -s /path/to/plugins/investment-analyst ~/.cursor/plugins/local/investment-ana
 
 공개 배포 시에는 `cursor.com/marketplace` 제출 절차를 따른다(별도 검수).
 **호출**: Cursor의 Skill은 자동 트리거되지 않으므로 채팅에서 `/company-analysis` 또는
-`/industry-analysis` 또는 `/industry-map`으로 명시적으로 불러야 한다(공식 문서 명시 사항).
+`/industry-analysis` 또는 `/industry-map` 또는 `/sotp-valuation-buy-signal`로 명시적으로 불러야 한다(공식 문서 명시 사항).
 
 ### Codex CLI
 
