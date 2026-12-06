@@ -1,0 +1,7 @@
+{"items":[
+ {"label":"증분 매출 ±30%","path":"revenue.path","op":"scale","values":[0.7,1.3]},
+ {"label":"매출총이익률 ±3%p","path":"costs.gross_margin","op":"add","values":[-0.03,0.03]},
+ {"label":"할인율 ±2%p","path":"rate","op":"add","values":[-0.02,0.02]},
+ {"label":"영구성장률 ±1%p","path":"terminal.growth","op":"add","values":[-0.01,0.01]},
+ {"label":"남은 설비투자 ±50%","path":"capex.schedule","op":"scale","values":[0.5,1.5]},
+ {"label":"운전자본 비율 ±5%p","path":"nwc.pct","op":"add","values":[-0.05,0.05]}]}

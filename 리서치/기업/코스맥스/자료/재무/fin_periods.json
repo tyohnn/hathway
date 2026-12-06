@@ -1,0 +1,20 @@
+{
+ "_doc": "코스맥스(192820) 연간 연결 재무, 금액 단위 원. 출처: DART 사업보고서(2025.12, 접수 20260318000694) 요약재무정보 · 연결 재무제표 · 연결 현금흐름표. hathway 원격 DB 크레덴셜이 이 세션에 없어 DART 원문에서 직접 옮겼다. borrowings_total 은 단기금융부채 + 장기금융부채(리스부채 · 전환사채 포함)라 순수 차입금보다 크다. capex 는 유형자산의 취득",
+ "periods": [
+  {"period_key": "2023A", "fs_div": "CFS", "period_type": "A",
+   "revenue": 1777494448320, "gross_profit": 293646738083, "operating_income": 115685779856, "net_income": 37799983055,
+   "cf_operating": 231020761952, "assets": 1557077274819, "liabilities": 1198515835534, "equity": 358561439285,
+   "current_assets": 821629082000, "current_liabilities": 989364240000, "inventories": 218401261040,
+   "borrowings_total": 678126509630, "retained_earnings": 313066873788, "capital_stock": 5674754500, "capex": 86283324363},
+  {"period_key": "2024A", "fs_div": "CFS", "period_type": "A",
+   "revenue": 2166089636742, "gross_profit": 418207304227, "operating_income": 175395279105, "net_income": 88417411666,
+   "cf_operating": 72966186220, "assets": 1933713489313, "liabilities": 1424903002848, "equity": 508810486465,
+   "current_assets": 940910911000, "current_liabilities": 1114158040000, "inventories": 257029474049,
+   "borrowings_total": 839107313188, "retained_earnings": 383575482948, "capital_stock": 5674754500, "capex": 164916321050},
+  {"period_key": "2025A", "fs_div": "CFS", "period_type": "A",
+   "revenue": 2398757972848, "gross_profit": 409014764822, "operating_income": 195791661624, "net_income": 131076173228,
+   "cf_operating": 86704661578, "assets": 2125418400005, "liabilities": 1513074591553, "equity": 612343808452,
+   "current_assets": 975063355487, "current_liabilities": 1201480558675, "inventories": 270823198801,
+   "borrowings_total": 1002282547113, "retained_earnings": 483417519872, "capital_stock": 5674754500, "capex": 186962756440}
+ ]
+}
