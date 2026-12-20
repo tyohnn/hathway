@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 
 /** 단계는 루트 CLAUDE.md 「개발 과정」의 순서를 그대로 따른다. 순서를 바꾸면 그 절과 함께 바꾼다 */
 export const STAGES = [
-    { key: "issue", label: "이슈" },
+    { key: "issue", label: "나누기" },
     { key: "spec", label: "테스트 이름" },
     { key: "redGreen", label: "빨강→초록" },
     { key: "local", label: "로컬 테스트" },
@@ -31,7 +31,7 @@ const CHECK_STATES = new Set(["pass", "fail", "foreign", "running", "skipped", "
 const STAGE_CLASS = { done: "c-green", doing: "c-blue", blocked: "c-red", todo: "c-gray", na: "c-gray" };
 const CHECK_CLASS = { pass: "c-green", fail: "c-red", foreign: "c-amber", running: "c-blue", skipped: "c-amber", todo: "c-gray", na: "c-gray" };
 const CHECK_WORD = { pass: "통과", fail: "실패", foreign: "남의 빨강", running: "도는 중", skipped: "못 돌림", todo: "아직", na: "해당 없음" };
-const DOT = { pass: "●", fail: "✕", foreign: "△", running: "◐", skipped: "◌", todo: "○", na: "–" };
+const DOT = { pass: "●", fail: "✕", foreign: "⚑", running: "◐", skipped: "◌", todo: "○", na: "–" };
 
 const WIDTH = 680;
 
@@ -240,7 +240,7 @@ export function renderMany(states)
     const testX = dotX + dotGap * STAGES.length + 6;
     let y = 22;
     parts.push(`<text class="th" x="10" y="${y}">스레드</text>`);
-    parts.push(`<text class="th" x="${dotX - 6}" y="${y}">이슈 → 머지</text>`);
+    parts.push(`<text class="th" x="${dotX - 6}" y="${y}">나누기 → 머지</text>`);
     parts.push(`<text class="th" x="${testX}" y="${y}">테스트</text>`);
     y += 10;
     for (const state of states)
