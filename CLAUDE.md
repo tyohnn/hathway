@@ -47,7 +47,7 @@ npm run pr:check
 - `pr:check`(`scripts/pr-check.mjs`, 설정은 `scripts/pr-check.config.mjs`)는 `origin/main` 과 견줘 바뀐 패키지를 고르고,
   typecheck · 단위와 계약 테스트 · build · **바뀐 코드에 닿는 e2e 스펙** · 화면 글 스캔 · 아이콘 직접 import 검사를 돌린 뒤
   결과 표를 `.pr-check/result.md` 에 남깁니다. `vercel build` 칸은 Vercel 프로젝트를 잇기 전까지 「이 저장소는 쓰지 않음」입니다.
-- GitHub Actions 는 tyohnn 저장소에서 돌지 않습니다(과금). 그래서 push 전의 게이트는 이 단계입니다.
+- GitHub Actions 는 쓰지 않습니다(2026-12-29). 그래서 push 전의 게이트는 이 단계 하나입니다.
 - e2e 는 바뀐 화면에 닿는 스펙만 돕니다(`scripts/e2e-select.mjs`). 넓게 바뀌었거나 머지 전에 한 번 더 볼 때는
   `npm run pr:check -- --e2e full` 입니다. 같은 코드로 다시 부르면 통과한 앱은 건너뛰고 실패만 다시 돕니다(`--fresh` 로 처음부터).
 - ⚠ e2e 포트(4400 · 4401 · 4410 · 4411)에 개발 서버가 떠 있으면 먼저 내립니다. `pr:check` 가 막습니다.

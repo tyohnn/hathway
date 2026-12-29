@@ -30,10 +30,6 @@
 - `packages/adapters-postgres/package.json` 의 `@hathway/preferences`
 - 고친 뒤 `npm install` 로 `package-lock.json` 을 다시 세운다. 잠금 파일을 손으로 고치지 않는다.
 
-### CI 의 조합
-
-- `.github/workflows/check.yml` 의 `modules` 잡이 도는 조합 목록(`matrix.with`)에 `plugin` 이 있다. 뗐으면 그 이름을 뺀다.
-
 ### 문서 (`owns.json` 의 `docs`)
 
 만들 때(`create.sh --with`)는 `owns.json` 의 `docs` 가 가리키는 줄을 기계식으로 걷는다. 이미 갈라진 프로젝트에서는 아래
@@ -87,7 +83,7 @@
 1. 원격 DB 에 `preferences` 스키마가 이미 있으면 **지우는 마이그레이션을 새로 쓰지 말고 사람에게 묻는다.** 사람들이 고른
    설정이 사라진다.
 2. `node <원본>/scripts/module-patch.mjs remove plugin --project .` 이 가진 자리를 지우고 표시 줄 · 의존 · 문서 줄을 걷는다.
-3. 붙지 않은 조각과 남은 표시 줄을 걷는다. CI 의 조합 목록에서 `plugin` 을 뺀다.
+3. 붙지 않은 조각과 남은 표시 줄을 걷는다.
 4. `npm install` 뒤 `acceptance.json` 의 `checks` 와 코어의 검사(turbo typecheck test · web e2e)를 지난다. 이 모듈의
    `unit` · `contract` · `e2e` 는 함께 사라졌으니 돌리지 않는다.
 5. ChatGPT 에 등록한 연결과 디렉터리에 올린 플러그인은 사람이 치운다. 보고에 적는다.
